@@ -1,3 +1,11 @@
+# 本地验证（Git Bash，在仓库根目录执行）：
+#   set +H  # 关闭 Bash 的 ! 历史展开，避免 Markdown 图片语法触发报错
+#   date=$(git log -1 --format=%cs)
+#   badge_date=${date//-/--}
+#   echo "![Last Update](https://img.shields.io/badge/Last%20Update-${badge_date}-green?logo=github)"
+# 将输出中的 URL 粘到浏览器，确认 Shields 徽章可加载且日期格式为 yyyy-MM-dd。
+# 这只能检查本地生成的日期和徽章 URL；验证 Actions 的自动提交仍需在 GitHub 运行工作流。
+
 name: Update last commit badge
 
 # 新提交时立即刷新；每天定时检查；也可以在 Actions 页面手动运行。
@@ -25,8 +33,9 @@ jobs:
         run: |
           # 取当前检出分支最新提交的提交日期，格式为 yyyy-MM-dd。
           date=$(git log -1 --format=%cs)
-          # Shields 会把连字符当作徽章字段分隔符，因此将其 URL 编码。
-          badge="![Last Update](https://img.shields.io/badge/Last%20Update-${date//-/%2D}-green?logo=github)"
+          # Shields 静态徽章用双连字符表示消息中的单个连字符。
+          badge_date=${date//-/--}
+          badge="![Last Update](https://img.shields.io/badge/Last%20Update-${badge_date}-green?logo=github)"
           # 在标记行后替换徽章；标记行本身保留，供后续运行定位。
           awk -v badge="$badge" '
             /<!-- LAST_COMMIT_BADGE -->/ { print; getline; print badge; next }
