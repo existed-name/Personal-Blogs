@@ -1,0 +1,45 @@
+name: Update last commit badge
+
+# 新提交时立即刷新；每天定时检查；也可以在 Actions 页面手动运行。
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+# 允许工作流提交更新后的 README。
+permissions:
+  contents: write
+
+jobs:
+  update-badge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Update date in README
+        shell: bash
+        run: |
+          # 取当前检出分支最新提交的提交日期，格式为 yyyy-MM-dd。
+          date=$(git log -1 --format=%cs)
+          # Shields 会把连字符当作徽章字段分隔符，因此将其 URL 编码。
+          badge="![Last Update](https://img.shields.io/badge/Last%20Update-${date//-/%2D}-green?logo=github)"
+          # 在标记行后替换徽章；标记行本身保留，供后续运行定位。
+          awk -v badge="$badge" '
+            /<!-- LAST_COMMIT_BADGE -->/ { print; getline; print badge; next }
+            { print }
+          ' README.md > README.md.tmp
+          mv README.md.tmp README.md
+
+      - name: Commit updated badge
+        run: |
+          # 配置 GitHub Actions 机器人身份，并且仅在 README 有变化时提交。
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --cached --quiet || git commit -m "chore: update last commit badge date"
+          # 推送徽章更新到触发本次工作流的分支。
+          git push
