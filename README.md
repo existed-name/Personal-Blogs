@@ -2,10 +2,8 @@
    
 # 🌈Personal-Blogs🌞
 
-<!-- 技术栈 -->
-
 <!-- 仓库动态 -->
-![Last Commit](https://img.shields.io/github/last-commit/existed-name/Personal-Blogs?color=green&label=Last%20Update&logo=github)
+![Last Commit](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2Fexisted-name%2FPersonal-Blogs%2Fcommits%2FHEAD&query=%24.commit.committer.date&label=Last%20Update&color=green&logo=github&style=flat&cacheSeconds=300)
 ![Repo Size](https://img.shields.io/github/repo-size/existed-name/Personal-Blogs?color=blueviolet&logo=github)
 ![Stars](https://img.shields.io/github/stars/existed-name/Personal-Blogs?style=social&logo=github)<!-- 社交数据 -->
 
@@ -33,6 +31,7 @@
 1. AI 博客系列
     * [安装配置 Claude Code](/技术教程类/AI博客系列/ClaudeCode安装-CCSwitch配置.md)
     * [解决 Gemini 用不了的问题](/问题排查/AI服务与风控/Gemini)
+    * [安装 Codex 桌面端](/技术教程类/AI博客系列/Codex桌面端安装.md)
 2. 项目部署
     * [开通阿里云服务器并进行简单的上线](/技术教程类/云服务/云服务器/开通阿里云服务器并进行简单的部署.md)
     * [Linux部署SpringBoot项目](/技术教程类/项目部署/Linux部署SpringBoot项目.md)
@@ -63,7 +62,7 @@
     │    └─Prompt
     │
     ├─技术教程类
-    │  ├─AI博客系列                       # 网页端 AI、Agent 相关文章
+    │  ├─AI博客系列                       # 网页端 AI 注册、Agent 安装配置
     │  ├─云服务
     │  │  ├─云服务器                      # 阿里云 ECS
     │  │  └─对象存储服务                   # 阿里云 OSS
