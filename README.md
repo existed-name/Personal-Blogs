@@ -4,7 +4,7 @@
 
 <!-- 仓库动态 -->
 <!-- LAST_COMMIT_BADGE -->
-![Last Update](https://img.shields.io/badge/Last%20Update-2026--12--14-green?logo=github)
+![Last Update](https://img.shields.io/badge/Last%20Update-2026--12--23-green?logo=github)
 ![Repo Size](https://img.shields.io/github/repo-size/existed-name/Personal-Blogs?color=blueviolet&logo=github)
 ![Stars](https://img.shields.io/github/stars/existed-name/Personal-Blogs?style=social&logo=github)<!-- 社交数据 -->
 
