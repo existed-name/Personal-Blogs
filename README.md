@@ -34,6 +34,7 @@
     * [解决 Gemini 用不了的问题](/问题排查/AI服务与风控/Gemini)
     * [安装 Codex 桌面端](/技术教程类/AI博客系列/Codex桌面端安装.md)
     * [ChatGPT订阅](/技术教程类/AI博客系列/ChatGPT订阅.md)
+    * [解决Codex桌面端请求超时的问题](/问题排查/AI服务与风控/chatgpt/解决Codex桌面端请求超时的问题.md)
 2. 项目部署
     * [开通阿里云服务器并进行简单的上线](/技术教程类/云服务/云服务器/开通阿里云服务器并进行简单的部署.md)
     * [Linux部署SpringBoot项目](/技术教程类/项目部署/Linux部署SpringBoot项目.md)
