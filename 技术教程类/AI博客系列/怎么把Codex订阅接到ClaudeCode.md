@@ -62,3 +62,15 @@
 * 可能是 cc 的系统提示词比较多吧...
 
 
+## 更新-1-额度查询失败
+
+* 问题现象: 
+  - 之前已经在 cc-switch 认证了 Codex 账号, 并且正常使用了一段时间的 claude-code( gpt 作为模型 ), 
+  - 但突然间 `claude-code` 面板的 `Codex` 账号卡片额度查询失败, 认证中心也显式登录失败
+
+![07-quota-select-failed.png](/assets/images/技术教程类/AI博客系列/怎么把Codex订阅接到ClaudeCode/07-quota-select-failed.png)
+
+* 解决操作如下
+  - 检查网络、刷新网络, 重新尝试从 cc-switch 查询额度 
+  - 不行的话, 重启 cc-switch 让它重新使用刷新后的网络就好了(甚至都不用开梯子)
+
