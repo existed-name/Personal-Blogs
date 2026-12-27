@@ -45,6 +45,25 @@
 
 
 <details>
+<summary><h2>快速浏览</h2></summary>
+
+* 看到仓库首页, 那个绿色的 `<> Code` 按键下面有一个 `247 Commits`(数字可能变化)
+* 这个是提交记录, 点进去可以看到提交历史, 就可以快速浏览近期更新的内容、看看有没有自己感兴趣的
+
+![01-check-commits.png](assets/images/仓库首页/快速浏览/01-check-commits.png)
+
+* 点击自己感兴趣的 commit，看到那里面的修改内容
+
+![02-commit-history.png](assets/images/仓库首页/快速浏览/02-commit-history.png)
+
+* 在 .md 文档那一栏，右边，点击文件图标 `Display the rich diff`, 就可以直接看文档了
+
+![03-display.png](assets/images/仓库首页/快速浏览/03-display.png)
+
+</details>
+
+
+<details>
 <summary>
 <h2>🌟 仓库简介</h2>
 </summary>
