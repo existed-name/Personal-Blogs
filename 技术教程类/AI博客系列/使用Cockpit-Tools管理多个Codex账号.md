@@ -83,8 +83,10 @@
 
 ![13-api-service-panel.png](/assets/images/技术教程类/AI博客系列/使用Cockpit-Tools管理多个Codex账号/13-api-service-panel.png)
 
-* 右上角有个 `编辑自定义调度`
-* 点进去把同学的号设为高优先级（数字更大），先用同学的额度，再用自己号的额度 [doge]
+* 右上角, 从默认的 `自动` 改为 `自定义`,
+* 然后有个 `编辑自定义调度`
+* 点进去把同学的号设为高优先级（数字更大）, 甚至可以把权重也调高，先用同学的额度，再用自己号的额度 [doge]
+* 优先级、权重的上限为 100
 * 然后保存
 
 ![14-account-priority-settings.png](/assets/images/技术教程类/AI博客系列/使用Cockpit-Tools管理多个Codex账号/14-account-priority-settings.png)
@@ -100,12 +102,34 @@
 * 可以当成本地中转站了哈哈
 
 
-## 附
+## 对比 cc-switch 和 cockpit-tools
 
-* 不过没用过 cc-switch 的 `聚合` 功能，应该可以把多个账号的多个模型聚合在一起
-* 感觉上 cc-switch、cockpit-tools 也重合了不少，
-* 不过前者 CLI、桌面端的账号都可以管理，但主要是固定在一个账号使用，后者感觉主要是聚合多个账号、变成自己的额度池，还是有些微差别
-* 当然如果我只有 1 个账号，那我肯定老老实实 cc-switch
-* 多个账号如果我蹬的不猛，切换频率不高，那也还是 cc-switch + claude-code 一个一个换账号了
+* cc-switch
+  - cli 的 api key 管理, 比如 claude-code, codex cli, gemini cli 切换供应商, 映射供应商的模型为 claude 系列的模型
+  - 账号认证, 主要是认证后拿到订阅, 然后反代变成 api 供自己的 cli 调用
+  - 不过没用过 cc-switch 的 `聚合` 功能，应该可以把多个供应商( 多个 api key )的多个模型聚合在一起
+
+* cockpit-tools
+  - 目前感觉主要是管理桌面端应用的账号, 方便切换账号
+  - 以及多账号聚合成额度池, 提供 api
+  - 其他功能没用过, 而且接触时间也太短, 不过对于桌面端账号管理确实比较方便
+
+* 总结
+  - 个人感觉 cc-switch 虽然有账号管理功能, 但更偏向 api key 的管理, cockpit-tools 则是完全面向多账号管理的工具
+  - 如果习惯用 cli 命令行界面( claude-code/opencode/codex cli/xxx-code ), 那还是 cc-switch 管理 api key, 或者认证多个账号订阅、然后反代
+  - 如果习惯桌面端软件, 有同一家厂商的多个账号( codex/gemini/claude 的桌面端 ), 用 cockpit-tools 方便管理账号
+
+
+## 更新-账号绑定
+
+* `API 服务` 那张卡片有一行 `OAuth绑定: 未绑定`
+* 点击绑定, 选择自己的账号或者某一个账号, 保存
+
+![16-bind-oauth-account.png](/assets/images/技术教程类/AI博客系列/使用Cockpit-Tools管理多个Codex账号/16-bind-oauth-account.png)
+
+* 再次点击卡片下方图标栏的绿色三角形 `启动 API 服务`
+* 可以发现现在 codex 桌面端用的是对应的账号登录, 这样就可以同时用登录后的功能（Skydive试用、账号设置），又可以蹬多个号的额度, 必要的时候再切换绑定的账号换号就行
+
+![17-codex.png](/assets/images/技术教程类/AI博客系列/使用Cockpit-Tools管理多个Codex账号/17-codex.png)
 
 
